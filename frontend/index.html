@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMarkdown - Premium Converter</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <!-- Simple markdown parser for preview -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>DocuMarkdown</h1>
+            <p>Convert PDF, DOCX, and PPTX to beautiful Markdown.</p>
+        </header>
+
+        <section class="upload-section">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>Drag & Drop your file here</h2>
+                    <p>or click to browse</p>
+                    <input type="file" id="file-input" accept=".pdf,.docx,.pptx" hidden>
+                </div>
+                <div class="badges">
+                    <span class="badge">PDF</span>
+                    <span class="badge">DOCX</span>
+                    <span class="badge">PPTX</span>
+                </div>
+            </div>
+            
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Converting... This might take a moment.</p>
+            </div>
+        </section>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="result-header">
+                <h2>Conversion Complete</h2>
+                <div class="actions">
+                    <button id="copy-btn" class="btn btn-secondary">Copy MD</button>
+                    <button id="download-btn" class="btn btn-primary">Download .md</button>
+                </div>
+            </div>
+            
+            <div class="split-pane">
+                <div class="pane markdown-pane">
+                    <div class="pane-header">Raw Markdown</div>
+                    <textarea id="markdown-output" readonly></textarea>
+                </div>
+                <div class="pane preview-pane">
+                    <div class="pane-header">Preview</div>
+                    <div id="html-preview" class="markdown-body"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
